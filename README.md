@@ -15,9 +15,9 @@
 
 ## 📖 概要
 
-**c2c** は、実機の RS-232C クロスケーブル・USB-シリアル変換器やネットワーク上の PLC・計測器が手元にない環境でも、PC 1 台で **仮想 COM ポート通信（8ピン仮想ケーブル結線対応）** と **Ethernet（TCP / UDP）ポート通信** の双方を模擬・中継・監視できる **ドライバ不要の仮想シリアル・Ethernet 中継＆リアルタイム通信モニターツール** です。
+**c2c** は、実機の RS-232C クロスケーブル・USB-シリアル変換器やネットワーク上の PLC・計測器が手元にない環境でも、PC 1 台で **仮想 COM ポート通信（8ピン仮想ケーブル結線対応）** と **Ethernet（TCP / UDP・IPv4 / IPv6 RFC 3986・DualMode 待受対応）ポート通信** の双方を模擬・中継・監視できる **ドライバ不要の仮想シリアル・Ethernet 中継＆リアルタイム通信モニターツール** です。
 
-従来の仮想シリアルドライバ（`com0com` 等）やパケットキャプチャドライバで課題となっていたカーネルモードドライバのインストール、テスト署名モード変更、OS 再起動、および管理者権限を一切必要としません。 **c2c** を起動するだけで、Excel 通信制御アドイン **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** のシリアル系（[Comm](https://github.com/Monaca-App/TermAddIn_Comm)・[Modbus RTU/ASCII](https://github.com/Monaca-App/TermAddIn_Modbus)・[MELSEC 計算機リンク](https://github.com/Monaca-App/TermAddIn_Melco)・[オムロン HostLink](https://github.com/Monaca-App/TermAddIn_Omron)・[キーエンス KV 上位リンク](https://github.com/Monaca-App/TermAddIn_Keyence)）と Ethernet 系（[Telnet / ソケット](https://github.com/Monaca-App/TermAddIn_Telnet)・[Modbus TCP](https://github.com/Monaca-App/TermAddIn_Modbus)・[MELSEC MC プロトコル](https://github.com/Monaca-App/TermAddIn_MelcoMC)・[オムロン FINS](https://github.com/Monaca-App/TermAddIn_Omron)・[キーエンス KV 上位リンク](https://github.com/Monaca-App/TermAddIn_Keyence)）の全 **7 エクステンション** および姉妹エミュレータ **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** と連携し、実機と全く同じ操作感の開発・デバッグ・自動回帰テストを実行できます。
+従来の仮想シリアルドライバ（`com0com` 等）やパケットキャプチャドライバで課題となっていたカーネルモードドライバのインストール、テスト署名モード変更、OS 再起動、および管理者権限を一切必要としません。 **c2c** を起動するだけで、Excel 通信制御アドイン **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** のシリアル系（[Comm](https://github.com/Monaca-App/TermAddIn_Comm)・[Modbus RTU/ASCII](https://github.com/Monaca-App/TermAddIn_Modbus)・[MELSEC 計算機リンク](https://github.com/Monaca-App/TermAddIn_Melco)・[オムロン HostLink](https://github.com/Monaca-App/TermAddIn_Omron)・[キーエンス KV 上位リンク](https://github.com/Monaca-App/TermAddIn_Keyence)）と Ethernet / LXI 系（[Telnet / ソケット](https://github.com/Monaca-App/TermAddIn_Telnet)・[Modbus TCP](https://github.com/Monaca-App/TermAddIn_Modbus)・[MELSEC MC プロトコル](https://github.com/Monaca-App/TermAddIn_MelcoMC)・[オムロン FINS](https://github.com/Monaca-App/TermAddIn_Omron)・[キーエンス KV 上位リンク](https://github.com/Monaca-App/TermAddIn_Keyence)・[LxiRaw](https://github.com/Monaca-App/TermAddIn_LxiRaw)・[LxiVxi11](https://github.com/Monaca-App/TermAddIn_LxiVxi11)・[LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip)・[LxiEvent](https://github.com/Monaca-App/TermAddIn_LxiEvent)・[LxiSync](https://github.com/Monaca-App/TermAddIn_LxiSync)・[LxiMulti](https://github.com/Monaca-App/TermAddIn_LxiMulti)）の全 **13 エクステンション** および姉妹エミュレータ **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** と連携し、実機と全く同じ操作感の開発・デバッグ・自動回帰テストを実行できます。
 
 > [!IMPORTANT]
 > ### 💡 本ツール最大の設計思想・特長
@@ -40,7 +40,7 @@ flowchart LR
         TabLog["下段: タブ専用通信ログ ／ HEX / 可視 ASCII 切替・CSV 保存"]
     end
 
-    subgraph Targets ["対向・接続先 (全 12 モード)"]
+    subgraph Targets ["対向・接続先 (全 13 モード)"]
         ComModes["① 仮想 COM ペア / TCP・UDP ブリッジ ／ ② 物理 COM スニファ・クロス中継"]
         EthModes["③ TCP / UDP 2ポート間クロス中継 ／ ④ 外部実機プロキシ中継 / 折り返し"]
     end
@@ -74,13 +74,13 @@ flowchart LR
 * **シリアル・COM ブリッジ系（6 モード）**: 仮想 COM 同士のヌルモデム接続、仮想 COM ⇔ TCP サーバー／クライアント／UDP ブリッジ、仮想 COM ⇔ 物理シリアル中継、および物理 COM A ⇔ 物理 COM B クロス中継に対応します。
 * **Ethernet ポート模擬系（7 モード）**: TCP および UDP の双方について、 **2 ポート間クロス中継（`A <-> B`）** 、実機 PLC・計測器との間に挟む **外部機器プロキシ中継（パケットスニファ）** 、対向アプリ不要の **単一ポート折り返し（`Loopback`）** 、さらに 2 つの外部 TCP サーバー同士を中継する **TCP クライアント対向中継（`Host A <-> Host B`）** を備えています。
 
-### 5. Term / TermAddIn 全 7 通信エクステンション＆ TermEmulator とのシームレス連携
+### 5. Term / TermAddIn 全 13 通信エクステンション＆ TermEmulator とのシームレス連携
 * **シリアル系自動検出**: **c2c** で接続タブを有効化すると、稼働中の仮想 COM ポート名が **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** （[Comm](https://github.com/Monaca-App/TermAddIn_Comm) / [Modbus](https://github.com/Monaca-App/TermAddIn_Modbus) / [Melco](https://github.com/Monaca-App/TermAddIn_Melco) / [Omron](https://github.com/Monaca-App/TermAddIn_Omron) / [Keyence](https://github.com/Monaca-App/TermAddIn_Keyence)）のポート選択ドロップダウンに自然順で自動表示されます。
-* **Ethernet 系ソケット直結**: [Telnet / ソケット通信](https://github.com/Monaca-App/TermAddIn_Telnet)、[Modbus TCP](https://github.com/Monaca-App/TermAddIn_Modbus)、[MELSEC MC プロトコル](https://github.com/Monaca-App/TermAddIn_MelcoMC)、[OMRON FINS](https://github.com/Monaca-App/TermAddIn_Omron)、および [KEYENCE KV 上位リンク](https://github.com/Monaca-App/TermAddIn_Keyence) からは、`127.0.0.1:<Port>` を指定するだけで対向テストや実機プロキシ監視を行えます。また、姉妹ツール **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** の仮想スレーブやインラインプロキシとも自在に組み合わせられます。
+* **Ethernet / LXI 系ソケット直結**: [Telnet / ソケット通信](https://github.com/Monaca-App/TermAddIn_Telnet)、[Modbus TCP](https://github.com/Monaca-App/TermAddIn_Modbus)、[MELSEC MC プロトコル](https://github.com/Monaca-App/TermAddIn_MelcoMC)、[OMRON FINS](https://github.com/Monaca-App/TermAddIn_Omron)、[KEYENCE KV 上位リンク](https://github.com/Monaca-App/TermAddIn_Keyence)、および LXI 6 拡張（[LxiRaw](https://github.com/Monaca-App/TermAddIn_LxiRaw) / [LxiVxi11](https://github.com/Monaca-App/TermAddIn_LxiVxi11) / [LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) / [LxiEvent](https://github.com/Monaca-App/TermAddIn_LxiEvent) / [LxiSync](https://github.com/Monaca-App/TermAddIn_LxiSync) / [LxiMulti](https://github.com/Monaca-App/TermAddIn_LxiMulti)）からは、`127.0.0.1:<Port>` または IPv6 の `[::1]:<Port>`（`*:5000` / `[::]:5000` 指定時は IPv4 / IPv6 DualMode 同時待受）を指定するだけで対向テストや実機プロキシ監視を行えます。また、姉妹ツール **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** の仮想スレーブやインラインプロキシとも自在に組み合わせられます。
 
-### 6. タブ専用の独立リアルタイム通信ログ ＆ 遅延エミュレーション（EmuBR / Latency）
+### 6. タブ専用の独立リアルタイム通信ログ ＆ 通信条件・遅延エミュレーション（EmuBR / Latency / 通信条件再現）
 * 各タブの下半分に **その接続専用の通信ログ** を備えており、複数回線を同時稼働させても他チャネルのポーリング電文が混ざらず、 **可視 ASCII 表示** と **16 進数（HEX）ダンプ表示** の即時切替・タブ別 CSV エクスポートが可能です。
-* ボーレートに応じた伝送ウェイト再現（`EmuBR`）および任意の通信遅延（`0`〜`5,000` ms）を通信中にリアルタイム調整できます。
+* ボーレートに応じた伝送ウェイト再現（`EmuBR`）、任意の通信遅延（`0`〜`5,000` ms）に加え、仮想 COM ペア間の **通信条件再現（`透過` ／ `一致検証` ／ `UART再現`）** を通信中にリアルタイム切替でき、ボーレート違いや 8N1⇔7E1 不一致時の破棄・文字化け挙動まで検証できます。
 
 ### 7. GUI モードと CLI モード（`--wiring` 対応）のハイブリッド稼働 ＆ 変更履歴記録
 * 引数なし起動では **Windows GUI 管理画面** が立ち上がり、引数付き起動では **CLI モード** として 8 ピン結線指定（`--wiring`）を含む設定追加・削除・一覧確認・ヘッドレス連続中継・自己診断テストを実行できます。設定変更時は監査ログへ自動記録されます。
@@ -104,13 +104,18 @@ flowchart LR
 
 | モード名称 | CLI 指定 | A ポート / B ポート（接続先）の入力例 | 主な用途・動作イメージ |
 | :--- | :---: | :--- | :--- |
-| **TCP 2ポート間クロス中継** | `--eth-tcp` | `A: 127.0.0.1:5000`<br>`B: 127.0.0.1:5001` | 2 つのローカル TCP 待受ポート間をクロス中継し、TermAddIn と対向 Term / 疑似 PLC スクリプトを直結します。 |
-| **TCP 外部機器プロキシ中継** | `--eth-tcp-proxy` | `A: 127.0.0.1:1502`<br>`B: 192.168.1.10:502` | ローカル待受ポートから外部実機（PLC・計測器）へ透過プロキシ接続し、全往復パケットをスニファ監視します。 |
-| **TCP 単一ポート折り返し** | `--eth-tcp-loop` | `A: 127.0.0.1:5002`<br>`B: Loopback` | 単一の TCP ポートへ送信したデータをそのまま同じ接続元へ即時エコー折り返しします（対向ソフト不要）。 |
-| **TCP クライアント対向中継** | `--eth-tcp-client` | `A: 192.168.1.10:5000`<br>`B: 192.168.1.20:5000` | 2 つの外部 TCP サーバー（実機・エミュレータ等）へ双方クライアント接続し、双方向ストリーム中継・電文監視を行います。 |
-| **UDP 2ポート間クロス中継** | `--eth-udp` | `A: 127.0.0.1:6000`<br>`B: 127.0.0.1:6001` | 2 つのローカル UDP 待受ポート間でデータグラムを相互クロス転送します。 |
-| **UDP 外部機器プロキシ中継** | `--eth-udp-proxy` | `A: 127.0.0.1:6002`<br>`B: 192.168.1.10:5000` | MELSEC 3E UDP 等の外部実機との間に挟み、UDP データグラムを透過中継・モニター記録します。 |
-| **UDP 単一ポート折り返し** | `--eth-udp-loop` | `A: 127.0.0.1:6003`<br>`B: Loopback` | 単一の UDP ポートで受信したデータグラムをそのまま送信元へ即時エコー返送します。 |
+| **TCP 2ポート間クロス中継** | `--eth-tcp` | `A: 127.0.0.1:5000` / `[::1]:5000`<br>`B: 127.0.0.1:5001` / `[::1]:5001` | 2 つのローカル TCP 待受ポート間をクロス中継し、TermAddIn と対向 Term / 疑似 PLC スクリプトを直結します。 |
+| **TCP 外部機器プロキシ中継** | `--eth-tcp-proxy` | `A: 127.0.0.1:1502` / `*:1502`<br>`B: 192.168.1.10:502` / `[::1]:502` | ローカル待受ポートから外部実機（PLC・計測器）へ透過プロキシ接続し、全往復パケットをスニファ監視します。 |
+| **TCP 単一ポート折り返し** | `--eth-tcp-loop` | `A: 127.0.0.1:5002` / `[::1]:5002`<br>`B: Loopback` | 単一の TCP ポートへ送信したデータをそのまま同じ接続元へ即時エコー折り返しします（対向ソフト不要）。 |
+| **TCP クライアント対向中継** | `--eth-tcp-client` | `A: 192.168.1.10:5000` / `[::1]:5000`<br>`B: 192.168.1.20:5000` / `[fe80::1%12]:5000` | 2 つの外部 TCP サーバー（実機・エミュレータ等）へ双方クライアント接続し、双方向ストリーム中継・電文監視を行います。 |
+| **UDP 2ポート間クロス中継** | `--eth-udp` | `A: 127.0.0.1:6000` / `[::1]:6000`<br>`B: 127.0.0.1:6001` / `[::1]:6001` | 2 つのローカル UDP 待受ポート間でデータグラムを相互クロス転送します。 |
+| **UDP 外部機器プロキシ中継** | `--eth-udp-proxy` | `A: 127.0.0.1:6002` / `*:6002`<br>`B: 192.168.1.10:5000` / `[::1]:5000` | MELSEC 3E UDP / FINS UDP 等の外部実機との間に挟み、UDP データグラムを透過中継・モニター記録します。 |
+| **UDP 単一ポート折り返し** | `--eth-udp-loop` | `A: 127.0.0.1:6003` / `[::1]:6003`<br>`B: Loopback` | 単一の UDP ポートで受信したデータグラムをそのまま送信元へ即時エコー返送します。 |
+
+> [!TIP]
+> **IPv6 アドレスの記載ルール（RFC 3986 準拠）と DualMode 待受**  
+> * IPv6 アドレスにポート番号を併記する場合は、必ず角括弧で囲んで **`[::1]:5000`** や **`[fe80::1%12]:5000`** のように指定します。  
+> * 待受ポートに **`*:5000`** または **`[::]:5000`** を指定すると **IPv4 / IPv6 DualMode 同時待受** となり、IPv4・IPv6 双方のクライアントから同時に接続できます（別 PC から LAN 経由で接続する場合は Windows ファイアウォールの受信許可が必要です）。
 
 ---
 
@@ -132,7 +137,7 @@ flowchart LR
 | **削除** | タブ内ヘッダ右 | 確認ダイアログ表示後、 **他のタブの通信を切断することなく** 現在の接続タブのみを停止・削除します。 |
 
 ### 2. 各タブ上半分：三分割設定エリア（左：Aポート ／ 中央：8ピン結線 ／ 右：Bポート）
-* **左ペイン（Aポート選択） ＆ 右ペイン（Bポート選択）**: 左右それぞれでポート種別（仮想 COM 公開／物理シリアル／TCP 待受／TCP 接続／UDP／単一ポート折り返し）とポート名・アドレスを選択し、`[適用]`（または種別切替）で即座に反映します。ボーレート伝送遅延再現（`EmuBR`）や模擬通信遅延（`0`〜`5,000` ms）、ライブ制御線ランプ（`DTR`, `RTS`, `CTS`, `DSR`, `DCD`）も確認・変更できます。
+* **左ペイン（Aポート選択） ＆ 右ペイン（Bポート選択）**: 左右それぞれでポート種別（仮想 COM 公開／物理シリアル／TCP 待受／TCP 接続／UDP／単一ポート折り返し）とポート名・アドレスを選択し、`[適用]`（または種別切替）で即座に反映します。ボーレート伝送遅延再現（`EmuBR`）、模擬通信遅延（`0`〜`5,000` ms）、通信条件再現モード（`透過` ／ `一致検証` ／ `UART再現`）、およびライブ制御線ランプ（`DTR`, `RTS`, `CTS`, `DSR`, `DCD`）も確認・変更できます。
 * **中央ペイン（結線状況指定エリア）**: プリセット選択（`折り返しクロス`［既定］／`フルハンドシェイク交差`／`3線式最小クロス`／`ストレート結線`）に加え、ピン丸印の **左クリック 2 回で個別結線追加** 、 **右クリックで結線解除（断線再現）** を行えます。Ethernet モード選択時は制御ピンが自動グレーアウトされ、データストリーム経路が青色ラインで明示されます。
 
 ### 3. 各タブ下半分：タブ専用リアルタイム通信ログエリア
@@ -182,11 +187,15 @@ c2c.exe add COM12 COM13 --wiring full
 # 3. 実機 Modbus TCP 機器 (192.168.1.10:502) の監視プロキシを遅延 10ms 付きで追加
 c2c.exe add --eth-tcp-proxy 1502 192.168.1.10:502 --latency 10
 
-# 4. 登録済み構成の確認と自己診断テストの実行
+# 4. IPv6 ループバック ([::1]:5000 <-> [::1]:5001) のクロス中継および IPv4/IPv6 DualMode 待受プロキシ (*:1503 -> [::1]:502) を追加
+c2c.exe add --eth-tcp [::1]:5000 [::1]:5001
+c2c.exe add --eth-tcp-proxy *:1503 [::1]:502
+
+# 5. 登録済み構成の確認と自己診断テストの実行
 c2c.exe list
 c2c.exe test
 
-# 5. ヘッドレスモードで中継サーバーを起動（Ctrl+C で終了）
+# 6. ヘッドレスモードで中継サーバーを起動（Ctrl+C で終了）
 c2c.exe run
 ```
 
@@ -199,7 +208,7 @@ c2c.exe run
 | **OS** | Windows 10 / Windows 11 (64bit / 32bit) |
 | **ランタイム** | .NET Framework 4.8（Windows 10 / 11 標準搭載） |
 | **必要権限** | **標準ユーザー権限で動作** （管理者権限不要、カーネルドライバ署名変更・OS 再起動不要） |
-| **対応連携ソフト** | ・ **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** （Excel 32bit / 64bit 全 7 エクステンション対応：[Comm](https://github.com/Monaca-App/TermAddIn_Comm) / [Telnet](https://github.com/Monaca-App/TermAddIn_Telnet) / [Modbus](https://github.com/Monaca-App/TermAddIn_Modbus) / [Melco](https://github.com/Monaca-App/TermAddIn_Melco) / [MelcoMC](https://github.com/Monaca-App/TermAddIn_MelcoMC) / [Omron](https://github.com/Monaca-App/TermAddIn_Omron) / [Keyence](https://github.com/Monaca-App/TermAddIn_Keyence)）<br>・ **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** （汎用仮想デバイス＆PLC スレーブ・エミュレータ）<br>・ **Term** スタンドアロン通信アプリケーション<br>・あらゆる一般的な TCP / UDP ソケット通信クライアント・機器シミュレータ・PLC 実機 |
+| **対応連携ソフト** | ・ **[TermAddIn](https://github.com/Monaca-App/TermAddIn)** （Excel 32bit / 64bit 全 13 エクステンション対応：[Comm](https://github.com/Monaca-App/TermAddIn_Comm) / [Telnet](https://github.com/Monaca-App/TermAddIn_Telnet) / [Modbus](https://github.com/Monaca-App/TermAddIn_Modbus) / [Melco](https://github.com/Monaca-App/TermAddIn_Melco) / [MelcoMC](https://github.com/Monaca-App/TermAddIn_MelcoMC) / [Omron](https://github.com/Monaca-App/TermAddIn_Omron) / [Keyence](https://github.com/Monaca-App/TermAddIn_Keyence) / [LxiRaw](https://github.com/Monaca-App/TermAddIn_LxiRaw) / [LxiVxi11](https://github.com/Monaca-App/TermAddIn_LxiVxi11) / [LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) / [LxiEvent](https://github.com/Monaca-App/TermAddIn_LxiEvent) / [LxiSync](https://github.com/Monaca-App/TermAddIn_LxiSync) / [LxiMulti](https://github.com/Monaca-App/TermAddIn_LxiMulti)）<br>・ **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** （汎用仮想デバイス＆PLC スレーブ・エミュレータ）<br>・ **Term** スタンドアロン通信アプリケーション<br>・あらゆる一般的な TCP / UDP ソケット通信クライアント・機器シミュレータ・PLC 実機 |
 | **ディスプレイ** | 推奨解像度: **Full HD (1920 × 1080) 以上** （最小動作解像度: 1024 × 768） |
 
 ---
@@ -243,11 +252,11 @@ c2c.exe run
 ### ステップ 1: c2c を起動して接続タブと結線状態を確認する
 1. **`c2c.exe`** を起動します。
 2. **シリアル試験の場合**: `接続1: COM10 ⇔ COM11` タブが **「待受中」** になっており、中央の結線エリアが **「折り返しクロス」** （または用途に応じたプリセット）になっていることを確認します。
-3. **別回線や Ethernet（TCP / UDP）を追加する場合**: 上部ツールバーの **「＋ 接続追加」** を押して新規タブを作成し、上段左の A ポート・右の B ポートで `TCP サーバー待受`（例: `127.0.0.1:5000` ⇔ `127.0.0.1:5001`、または B ポート側 `単一ポート折り返し`）を選択して **`[適用]`** を押します。
+3. **別回線や Ethernet（TCP / UDP）を追加する場合**: 上部ツールバーの **「＋ 接続追加」** を押して新規タブを作成し、上段左の A ポート・右の B ポートで `TCP サーバー待受`（例: `127.0.0.1:5000` ⇔ `127.0.0.1:5001`、IPv6 の場合は `[::1]:5000` ⇔ `[::1]:5001` や `*:5000`［DualMode］、または B ポート側 `単一ポート折り返し`）を選択して **`[適用]`** を押します。
 
 ### ステップ 2: TermAddIn（または Term）側で接続先を指定する
 1. Excel のリボン **「ツール起動 (`ToolOpen`)」** からメイン画面および **「プロパティ」** 設定画面を開きます。
-2. シリアル通信ではポート名ドロップダウンに自動追加された **`COM10`** を選択し、Ethernet 通信（Telnet / Modbus TCP / MELSEC MC）では接続先ホスト `127.0.0.1`・ポート `5000` を設定します。
+2. シリアル通信ではポート名ドロップダウンに自動追加された **`COM10`** を選択し、Ethernet 通信（Telnet / Modbus TCP / MELSEC MC）では接続先ホスト `127.0.0.1`（IPv6 の場合は `::1` または `[::1]`）・ポート `5000` を設定します。
 
 ### ステップ 3: 対向側を接続してシーケンスを実行する
 1. 2 ポート間中継の場合は、別タスクの `Term.exe /P2` や疑似応答スクリプトを対向ポート（`COM11` または `127.0.0.1:5001`）へ接続します（単一ポート折り返しや自局 `TXD -> RXD` 折り返し結線の場合は対向不要です）。
@@ -279,6 +288,6 @@ c2c.exe run
 > **c2c** は、当工房の各通信製品（Term / TermAddIn 等）における事前検証・シーケンス開発・デバッグ・自動テストを支援する **無償の公式コンパニオンユーティリティ** です。個別のライセンスファイル配置や評価期間の制限なく、すべての機能を無期限でご利用いただけます。
 
 * **開発元**: [Monaca アプリ工房 (Monaca App Store)](https://github.com/Monaca-App/store)
-* **連携製品**: [TermAddIn](https://github.com/Monaca-App/TermAddIn)（[Comm](https://github.com/Monaca-App/TermAddIn_Comm) / [Telnet](https://github.com/Monaca-App/TermAddIn_Telnet) / [Modbus](https://github.com/Monaca-App/TermAddIn_Modbus) / [Melco](https://github.com/Monaca-App/TermAddIn_Melco) / [MelcoMC](https://github.com/Monaca-App/TermAddIn_MelcoMC) / [Omron](https://github.com/Monaca-App/TermAddIn_Omron) / [Keyence](https://github.com/Monaca-App/TermAddIn_Keyence)） ／ [TermEmulator](https://github.com/Monaca-App/TermEmulator)
+* **連携製品**: [TermAddIn](https://github.com/Monaca-App/TermAddIn)（[Comm](https://github.com/Monaca-App/TermAddIn_Comm) / [Telnet](https://github.com/Monaca-App/TermAddIn_Telnet) / [Modbus](https://github.com/Monaca-App/TermAddIn_Modbus) / [Melco](https://github.com/Monaca-App/TermAddIn_Melco) / [MelcoMC](https://github.com/Monaca-App/TermAddIn_MelcoMC) / [Omron](https://github.com/Monaca-App/TermAddIn_Omron) / [Keyence](https://github.com/Monaca-App/TermAddIn_Keyence) / [LxiRaw](https://github.com/Monaca-App/TermAddIn_LxiRaw) / [LxiVxi11](https://github.com/Monaca-App/TermAddIn_LxiVxi11) / [LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) / [LxiEvent](https://github.com/Monaca-App/TermAddIn_LxiEvent) / [LxiSync](https://github.com/Monaca-App/TermAddIn_LxiSync) / [LxiMulti](https://github.com/Monaca-App/TermAddIn_LxiMulti)） ／ [TermEmulator](https://github.com/Monaca-App/TermEmulator)
 * **Copyright**: Copyright (C) Monaca App Store 2026 All rights reserved.
 * **お問い合わせ**: 不具合報告や機能要望は、GitHub の Issue までお気軽にお寄せください。

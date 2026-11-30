@@ -88,6 +88,9 @@
   <path d="M 457 142 L 457 120 Q 457 115 462 115 L 690 115 Q 695 115 695 120 L 695 142 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2" />
   <text x="468" y="133" class="ui" font-size="11.5" font-weight="600" fill="#64748B">○ 接続3: 127.0.0.1:5001 ⇔ 127.0.0.1:5002</text>
 
+  <path d="M 699 142 L 699 120 Q 699 115 704 115 L 737 115 Q 742 115 742 120 L 742 142 Z" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="720.5" y="133" class="ui" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">＋</text>
+
   <!-- タブページ外枠コンテナ -->
   <rect x="30" y="141" width="960" height="524" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
   <line x1="31" y1="141" x2="226" y2="141" stroke="#FFFFFF" stroke-width="2.5" />
@@ -98,8 +101,7 @@
   <path d="M 52 163 L 56 167 L 63 158" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" />
   <text x="73" y="168" class="ui" font-size="12" font-weight="700" fill="#0F172A">この接続を有効化</text>
 
-  <rect x="210" y="154" width="218" height="22" rx="11" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1" />
-  <text x="319" y="169" class="ui" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">● 通信中 (A:接続済 / B:接続済)</text>
+  <text x="210" y="169" class="ui" font-size="11.5" font-weight="700" fill="#166534">● 通信中 (A:接続済 / B:接続済)</text>
 
   <rect x="884" y="151" width="88" height="28" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.3" />
   <text x="928" y="169" class="ui" font-size="12" font-weight="700" fill="#B91C1C" text-anchor="middle">削除</text>
@@ -113,29 +115,31 @@
   <text x="52" y="202" class="badge-num">3</text>
   <text x="68" y="206" class="ui" font-size="12.5" font-weight="700" fill="#1E3A8A">Aポート選択（左側コネクタ）</text>
 
-  <text x="50" y="236" class="ui" font-size="11" font-weight="600" fill="#334155">エンドポイント種別:</text>
-  <rect x="50" y="242" width="258" height="26" class="input-box" />
-  <text x="60" y="259" class="ui" font-size="11.5" font-weight="600" fill="#0F172A">仮想 COM ポート公開 (c2c)</text>
-  <polygon points="292,252 300,252 296,258" fill="#475569" />
+  <text x="50" y="230" class="ui" font-size="11" font-weight="600" fill="#334155">エンドポイント種別:</text>
+  <rect x="50" y="235" width="258" height="23" class="input-box" />
+  <text x="60" y="250" class="ui" font-size="11" font-weight="600" fill="#0F172A">仮想 COM ポート公開 (c2c)</text>
+  <polygon points="292,244 300,244 296,250" fill="#475569" />
 
-  <text x="50" y="286" class="ui" font-size="11" font-weight="600" fill="#334155">ポート名 / アドレス:</text>
-  <rect x="50" y="292" width="196" height="26" class="input-box" />
-  <text x="60" y="309" class="mono" font-size="12.5" font-weight="700" fill="#1D4ED8">COM10</text>
-  <polygon points="232,302 240,302 236,308" fill="#475569" />
-  <rect x="252" y="292" width="56" height="26" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
-  <text x="280" y="309" class="ui" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="middle">適用</text>
+  <text x="50" y="272" class="ui" font-size="11" font-weight="600" fill="#334155">ポート名 / アドレス:</text>
+  <rect x="50" y="277" width="258" height="23" class="input-box" />
+  <text x="60" y="293" class="mono" font-size="12" font-weight="700" fill="#1D4ED8">COM10</text>
+  <polygon points="292,286 300,286 296,292" fill="#475569" />
 
-  <rect x="50" y="330" width="15" height="15" rx="2" fill="#2563EB" />
-  <path d="M 53 337 L 56 340 L 62 333" stroke="#FFFFFF" stroke-width="1.8" fill="none" />
-  <text x="71" y="342" class="ui" font-size="11" fill="#1E293B">ボーレート伝送遅延を再現 (EmuBR)</text>
+  <rect x="50" y="309" width="14" height="14" rx="2" fill="#2563EB" />
+  <path d="M 53 316 L 56 319 L 61 312" stroke="#FFFFFF" stroke-width="1.7" fill="none" />
+  <text x="70" y="320" class="ui" font-size="10.8" fill="#1E293B">ボーレート伝送遅延を再現 (EmuBR)</text>
 
-  <text x="50" y="372" class="ui" font-size="11" fill="#334155">通信遅延エミュレーション (ms):</text>
-  <rect x="228" y="357" width="80" height="22" class="input-box" />
-  <text x="268" y="372" class="mono" font-size="11.5" fill="#0F172A" text-anchor="middle">0</text>
+  <text x="50" y="343" class="ui" font-size="10.8" fill="#334155">通信遅延エミュレーション (ms):</text>
+  <rect x="228" y="329" width="80" height="20" class="input-box" />
+  <text x="268" y="343" class="mono" font-size="11" fill="#0F172A" text-anchor="middle">0</text>
 
-  <rect x="50" y="392" width="258" height="42" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
-  <text x="58" y="408" class="mono" font-size="10.5" fill="#334155">条件: 9600 bps, 8-N-1</text>
-  <text x="58" y="425" class="mono" font-size="10" font-weight="700" fill="#0F766E">出力[DTR:ON RTS:ON] 入力[CTS:ON DSR:ON DCD:--]</text>
+  <text x="50" y="370" class="ui" font-size="10.8" font-weight="700" fill="#1E3A8A">通信条件再現:</text>
+  <rect x="132" y="355" width="176" height="22" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+  <text x="140" y="370" class="ui" font-size="10.5" font-weight="600" fill="#1D4ED8">透過</text>
+  <polygon points="294,364 301,364 297.5,369" fill="#1D4ED8" />
+
+  <rect x="46" y="392" width="266" height="42" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1" />
+  <text x="52" y="416" class="mono" font-size="7.3" fill="#1E293B" textLength="254" lengthAdjust="spacingAndGlyphs">条件: 9600 bps, 8-N-1 | 出力[DTR:ON RTS:ON] 入力[CTS:ON DSR:ON DCD:--]</text>
 
   <!-- ④ 【中央ペイン】結線状況指定（8ピン仮想ケーブル） -->
   <rect x="328" y="188" width="364" height="256" class="pane-card" />
@@ -165,8 +169,8 @@
   <line x1="421" y1="362" x2="599" y2="362" class="wire" />
 
   <!-- A側 8 ピン -->
-  <text x="394" y="267" class="pin-lbl" text-anchor="end">TXD</text><circle cx="421" cy="267" r="5" class="pin-dot-data" />
-  <text x="394" y="286" class="pin-lbl" text-anchor="end">RXD</text><circle cx="421" cy="286" r="5" class="pin-dot-data" />
+  <text x="394" y="267" class="pin-lbl" text-anchor="end">TXD</text><circle cx="421" cy="267" r="5" class="pin-dot" />
+  <text x="394" y="286" class="pin-lbl" text-anchor="end">RXD</text><circle cx="421" cy="286" r="5" class="pin-dot" />
   <text x="394" y="305" class="pin-lbl" text-anchor="end">RTS</text><circle cx="421" cy="305" r="5" class="pin-dot-on" />
   <text x="394" y="324" class="pin-lbl" text-anchor="end">CTS</text><circle cx="421" cy="324" r="5" class="pin-dot-on" />
   <text x="394" y="343" class="pin-lbl" text-anchor="end">DSR</text><circle cx="421" cy="343" r="5" class="pin-dot-on" />
@@ -175,8 +179,8 @@
   <text x="394" y="400" class="pin-lbl" text-anchor="end">DTR</text><circle cx="421" cy="400" r="5" class="pin-dot-on" />
 
   <!-- B側 8 ピン -->
-  <circle cx="599" cy="267" r="5" class="pin-dot-data" /><text x="626" y="267" class="pin-lbl">TXD</text>
-  <circle cx="599" cy="286" r="5" class="pin-dot-data" /><text x="626" y="286" class="pin-lbl">RXD</text>
+  <circle cx="599" cy="267" r="5" class="pin-dot" /><text x="626" y="267" class="pin-lbl">TXD</text>
+  <circle cx="599" cy="286" r="5" class="pin-dot" /><text x="626" y="286" class="pin-lbl">RXD</text>
   <circle cx="599" cy="305" r="5" class="pin-dot-on" /><text x="626" y="305" class="pin-lbl">RTS</text>
   <circle cx="599" cy="324" r="5" class="pin-dot-on" /><text x="626" y="324" class="pin-lbl">CTS</text>
   <circle cx="599" cy="343" r="5" class="pin-dot-on" /><text x="626" y="343" class="pin-lbl">DSR</text>
@@ -199,19 +203,15 @@
   <polygon points="954,252 962,252 958,258" fill="#475569" />
 
   <text x="712" y="286" class="ui" font-size="11" font-weight="600" fill="#334155">ポート名 / アドレス:</text>
-  <rect x="712" y="292" width="196" height="26" class="input-box" />
+  <rect x="712" y="292" width="258" height="26" class="input-box" />
   <text x="722" y="309" class="mono" font-size="12.5" font-weight="700" fill="#15803D">COM11</text>
-  <polygon points="894,302 902,302 898,308" fill="#475569" />
-  <rect x="914" y="292" width="56" height="26" rx="3" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.2" />
-  <text x="942" y="309" class="ui" font-size="11" font-weight="700" fill="#15803D" text-anchor="middle">適用</text>
+  <polygon points="954,302 962,302 958,308" fill="#475569" />
 
-  <text x="712" y="340" class="ui" font-size="10.5" fill="#475569">・仮想COM公開 / 物理シリアル接続 (COMx)</text>
-  <text x="712" y="358" class="ui" font-size="10.5" fill="#475569">・TCP サーバー待受 / TCP クライアント接続</text>
-  <text x="712" y="376" class="ui" font-size="10.5" fill="#475569">・UDP 待受・送受信 / 単一ポート折り返し</text>
+  <rect x="906" y="328" width="64" height="25" rx="3" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" />
+  <text x="938" y="344" class="ui" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="middle">適用</text>
 
-  <rect x="712" y="392" width="258" height="42" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
-  <text x="720" y="408" class="mono" font-size="10.5" fill="#334155">条件: 9600 bps, 8-N-1</text>
-  <text x="720" y="425" class="mono" font-size="10" font-weight="700" fill="#15803D">出力[DTR:ON RTS:ON] 入力[CTS:ON DSR:ON DCD:--]</text>
+  <rect x="708" y="392" width="266" height="42" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1" />
+  <text x="714" y="416" class="mono" font-size="7.3" fill="#1E293B" textLength="254" lengthAdjust="spacingAndGlyphs">条件: 9600 bps, 8-N-1 | 出力[DTR:ON RTS:ON] 入力[CTS:ON DSR:ON DCD:--]</text>
 
   <!-- 水平スプリッタグリップ -->
   <rect x="38" y="448" width="944" height="6" rx="2" fill="#E2E8F0" />

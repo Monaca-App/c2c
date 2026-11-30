@@ -106,7 +106,7 @@
   <g filter="url(#cardShadow)">
     <rect x="24" y="310" width="912" height="114" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
   </g>
-  <text x="40" y="332" class="ui" font-size="12" font-weight="700" fill="#38BDF8">保存ファイル例 : c2c_COM10_COM11_20261116_143015.csv （UTF-8 BOM 付き / タブ単位で混信なく独立出力）</text>
+  <text x="40" y="332" class="ui" font-size="12" font-weight="700" fill="#38BDF8">保存ファイル例 : c2c_tab1_COM10_COM11_20261116_143015.csv （UTF-8 BOM 付き / タブ単位で混信なく独立出力）</text>
   <line x1="36" y1="340" x2="924" y2="340" stroke="#334155" stroke-width="1" />
   <text x="40" y="360" class="mono" font-size="12" font-weight="700" fill="#FDE047">Timestamp,Route,Bytes,Hex,Ascii</text>
   <text x="40" y="381" class="mono" font-size="11.5" fill="#E2E8F0">2026-11-16 14:30:12.008,"COM10 -&gt; COM11",8,"01 03 00 00 00 02 C4 0B","&lt;01&gt;&lt;03&gt;&lt;00&gt;&lt;00&gt;&lt;00&gt;&lt;02&gt;&lt;C4&gt;&lt;0B&gt;"</text>
