@@ -61,22 +61,24 @@
   <text x="164" y="83" class="ui" font-size="11" font-weight="700" fill="#1D4ED8">ヘルプ(H)</text>
   <text x="234" y="83" class="ui" font-size="10" fill="#64748B">← 環境設定（言語切替）・エラー履歴・操作説明書・バージョン情報</text>
 
-  <!-- 上部共通ツールバー -->
+  <!-- 上部共通ツールバー (Monaca 統一 32×32 立体アイコン専用 + ホバーツールポップアップ) -->
   <rect x="21" y="90" width="978" height="24" fill="url(#toolGrad)" stroke="#CBD5E1" stroke-width="1" />
 
-  <!-- 全中継開始 / 全中継停止 -->
-  <rect x="32" y="92" width="94" height="20" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.1" />
-  <text x="79" y="106" class="ui" font-size="11" font-weight="700" fill="#B91C1C" text-anchor="middle">全中継停止</text>
+  <!-- 全中継開始 / 全中継停止 (アイコン専用) -->
+  <rect x="30" y="92" width="20" height="20" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" />
+  <rect x="35" y="97" width="10" height="10" rx="1.5" fill="#DC2626" />
 
-  <line x1="136" y1="93" x2="136" y2="111" stroke="#CBD5E1" stroke-width="1.2" />
+  <line x1="58" y1="93" x2="58" y2="111" stroke="#CBD5E1" stroke-width="1.2" />
 
-  <!-- ① ＋ 接続追加ボタン -->
-  <rect x="146" y="92" width="114" height="20" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3" />
-  <text x="203" y="106" class="ui" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="middle">＋ 接続追加</text>
-  <circle cx="264" cy="94" r="8.5" class="badge-circle" />
-  <text x="264" y="94" class="badge-num">1</text>
+  <!-- ① 接続追加 (アイコン専用) -->
+  <rect x="66" y="92" width="20" height="20" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3" />
+  <path d="M 76 96 V 108 M 70 102 H 82" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" />
+  <circle cx="93" cy="95" r="8" class="badge-circle" />
+  <text x="93" y="95" class="badge-num">1</text>
 
-  <text x="282" y="106" class="ui" font-size="10.5" fill="#475569">← 他タブの通信を切断せず、新しい接続タブを追加</text>
+  <rect x="110" y="93" width="276" height="18" rx="4" fill="#FFFBEB" stroke="#FCD34D" />
+  <text x="118" y="105.5" class="ui" font-size="10" fill="#92400E">32×32 立体アイコン専用（ホバーでツールポップアップ）</text>
+  <text x="398" y="106" class="ui" font-size="10" fill="#475569">← 他タブの通信を切断せず新規タブを追加（全操作はファイル(F)にも収録）</text>
 
   <!-- 接続タブバー (1接続 = 1タブ) -->
   <path d="M 30 142 L 30 118 Q 30 113 35 113 L 222 113 Q 227 113 227 118 L 227 142 Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" />
