@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="720" viewBox="0 0 1020 720">
+  <defs>
+    <filter id="winShadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.18" />
+    </filter>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="60%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="toolGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#EEF2F6" />
+    </linearGradient>
+    <style>
+      .ui { font-family: 'Yu Gothic UI', 'Meiryo UI', 'Segoe UI', sans-serif; }
+      .mono { font-family: 'Consolas', 'BIZ UDGothic', 'MS Gothic', monospace; }
+      .badge-circle { fill: #E8590C; stroke: #FFFFFF; stroke-width: 2; }
+      .badge-num { font-family: 'Segoe UI', 'Yu Gothic UI', sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
+      .btn-box { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.1; rx: 4; }
+      .pane-card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.2; rx: 6; }
+      .input-box { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 1.1; rx: 3; }
+      .grid-hdr { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 1; }
+      .grid-hdr-txt { font-family: 'Yu Gothic UI', 'Meiryo UI', sans-serif; font-size: 11px; font-weight: 700; fill: #1E293B; }
+      .pin-lbl { font-family: 'Segoe UI', 'Consolas', sans-serif; font-size: 13px; font-weight: 700; fill: #111827; dominant-baseline: central; }
+      .pin-dot { fill: #BDBDBD; stroke: #1E293B; stroke-width: 1.5; }
+      .pin-dot-on { fill: #4ADE80; stroke: #15803D; stroke-width: 1.7; }
+      .pin-dot-data { fill: #FDE68A; stroke: #B45309; stroke-width: 1.6; }
+      .wire { fill: none; stroke: #C86D2D; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- 背景キャンバス -->
+  <rect x="0" y="0" width="1020" height="720" fill="#F8FAFC" rx="10" />
+  <text x="24" y="25" class="ui" font-size="13.5" font-weight="700" fill="#0F172A">図 1 : c2c メイン画面の構成イメージ（1接続＝1タブ管理・上段3分割［左:Aポート / 中央:8ピン結線状況 / 右:Bポート］・下段専用通信ログ）</text>
+
+  <!-- メインウィンドウ外枠 -->
+  <g filter="url(#winShadow)">
+    <rect x="20" y="38" width="980" height="660" rx="8" fill="#F3F4F6" stroke="#94A3B8" stroke-width="1.5" />
+    <path d="M 20 46 Q 20 38 28 38 L 992 38 Q 1000 38 1000 46 L 1000 68 L 20 68 Z" fill="url(#titleGrad)" />
+  </g>
+
+  <!-- タイトルバー -->
+  <rect x="34" y="45" width="17" height="17" rx="4" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1" />
+  <path d="M 38 53.5 L 47 53.5 M 44 50 L 48 53.5 L 44 57" stroke="#0F172A" stroke-width="1.8" fill="none" stroke-linecap="round" />
+  <text x="58" y="58" class="ui" font-size="12.5" font-weight="700" fill="#FFFFFF">Monaca c2c - 仮想シリアル・Ethernet ポート中継ブローカー</text>
+
+  <!-- 最小化・最大化・閉じる -->
+  <g stroke="#E2E8F0" stroke-width="1.4" fill="none">
+    <line x1="910" y1="54" x2="922" y2="54" />
+    <rect x="942" y="48" width="11" height="11" />
+    <line x1="973" y1="48" x2="984" y2="59" />
+    <line x1="984" y1="48" x2="973" y2="59" />
+  </g>
+
+  <!-- 上部メニューバー（ファイル / 設定［環境設定・エラー履歴］ / ヘルプ） -->
+  <rect x="21" y="68" width="978" height="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="34" y="83" class="ui" font-size="11" fill="#334155">ファイル(F)</text>
+  <text x="106" y="83" class="ui" font-size="11" font-weight="700" fill="#1D4ED8">設定(S)</text>
+  <text x="164" y="83" class="ui" font-size="11" font-weight="700" fill="#1D4ED8">ヘルプ(H)</text>
+  <text x="234" y="83" class="ui" font-size="10" fill="#64748B">← 環境設定（言語切替）・エラー履歴・操作説明書・バージョン情報</text>
+
+  <!-- 上部共通ツールバー (Monaca 統一 32×32 立体アイコン専用 + ホバーツールポップアップ) -->
+  <rect x="21" y="90" width="978" height="24" fill="url(#toolGrad)" stroke="#CBD5E1" stroke-width="1" />
+
+  <!-- 全中継開始 / 全中継停止 (アイコン専用) -->
+  <rect x="30" y="92" width="20" height="20" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" />
+  <rect x="35" y="97" width="10" height="10" rx="1.5" fill="#DC2626" />
+
+  <line x1="58" y1="93" x2="58" y2="111" stroke="#CBD5E1" stroke-width="1.2" />
+
+  <!-- ① 接続追加 (アイコン専用) -->
+  <rect x="66" y="92" width="20" height="20" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3" />
+  <path d="M 76 96 V 108 M 70 102 H 82" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" />
+  <circle cx="93" cy="95" r="8" class="badge-circle" />
+  <text x="93" y="95" class="badge-num">1</text>
+
+  <rect x="110" y="93" width="276" height="18" rx="4" fill="#FFFBEB" stroke="#FCD34D" />
+  <text x="118" y="105.5" class="ui" font-size="10" fill="#92400E">32×32 立体アイコン専用（ホバーでツールポップアップ）</text>
+  <text x="398" y="106" class="ui" font-size="10" fill="#475569">← 他タブの通信を切断せず新規タブを追加（全操作はファイル(F)にも収録）</text>
+
+  <!-- 接続タブバー (1接続 = 1タブ) -->
+  <path d="M 30 142 L 30 118 Q 30 113 35 113 L 222 113 Q 227 113 227 118 L 227 142 Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" />
+  <text x="42" y="132" class="ui" font-size="11.5" font-weight="700" fill="#1D4ED8">● 接続1: COM10 ⇔ COM11</text>
+
+  <path d="M 231 142 L 231 120 Q 231 115 236 115 L 448 115 Q 453 115 453 120 L 453 142 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="242" y="133" class="ui" font-size="11.5" font-weight="600" fill="#475569">● 接続2: COM12 ⇔ 127.0.0.1:5000</text>
+
+  <path d="M 457 142 L 457 120 Q 457 115 462 115 L 690 115 Q 695 115 695 120 L 695 142 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="468" y="133" class="ui" font-size="11.5" font-weight="600" fill="#64748B">○ 接続3: 127.0.0.1:5001 ⇔ 127.0.0.1:5002</text>
+
+  <path d="M 699 142 L 699 120 Q 699 115 704 115 L 737 115 Q 742 115 742 120 L 742 142 Z" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="720.5" y="133" class="ui" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">＋</text>
+
+  <!-- タブページ外枠コンテナ -->
+  <rect x="30" y="141" width="960" height="524" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+  <line x1="31" y1="141" x2="226" y2="141" stroke="#FFFFFF" stroke-width="2.5" />
+
+  <!-- ② タブ内ヘッダバー（有効化スイッチ・状態バッジ・右端「削除」ボタン） -->
+  <rect x="38" y="148" width="944" height="34" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <rect x="48" y="154" width="18" height="18" rx="3" fill="#2563EB" />
+  <path d="M 52 163 L 56 167 L 63 158" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" />
+  <text x="73" y="168" class="ui" font-size="12" font-weight="700" fill="#0F172A">この接続を有効化</text>
+
+  <text x="210" y="169" class="ui" font-size="11.5" font-weight="700" fill="#166534">● 通信中 (A:接続済 / B:接続済)</text>
+
+  <rect x="884" y="151" width="88" height="28" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.3" />
+  <text x="928" y="169" class="ui" font-size="12" font-weight="700" fill="#B91C1C" text-anchor="middle">削除</text>
+  <circle cx="884" cy="153" r="9" class="badge-circle" />
+  <text x="884" y="153" class="badge-num">2</text>
+
+  <!-- ③ 【左ペイン】Aポート選択（左側コネクタ） -->
+  <rect x="38" y="188" width="282" height="256" class="pane-card" />
+  <path d="M 38 194 Q 38 188 44 188 L 314 188 Q 320 188 320 194 L 320 216 L 38 216 Z" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+  <circle cx="52" cy="202" r="9" class="badge-circle" />
+  <text x="52" y="202" class="badge-num">3</text>
+  <text x="68" y="206" class="ui" font-size="12.5" font-weight="700" fill="#1E3A8A">Aポート選択（左側コネクタ）</text>
+
+  <text x="50" y="230" class="ui" font-size="11" font-weight="600" fill="#334155">エンドポイント種別:</text>
+  <rect x="50" y="235" width="258" height="23" class="input-box" />
+  <text x="60" y="250" class="ui" font-size="11" font-weight="600" fill="#0F172A">仮想 COM ポート公開 (c2c)</text>
+  <polygon points="292,244 300,244 296,250" fill="#475569" />
+
+  <text x="50" y="272" class="ui" font-size="11" font-weight="600" fill="#334155">ポート名 / アドレス:</text>
+  <rect x="50" y="277" width="258" height="23" class="input-box" />
+  <text x="60" y="293" class="mono" font-size="12" font-weight="700" fill="#1D4ED8">COM10</text>
+  <polygon points="292,286 300,286 296,292" fill="#475569" />
+
+  <rect x="50" y="309" width="14" height="14" rx="2" fill="#2563EB" />
+  <path d="M 53 316 L 56 319 L 61 312" stroke="#FFFFFF" stroke-width="1.7" fill="none" />
+  <text x="70" y="320" class="ui" font-size="10.8" fill="#1E293B">ボーレート伝送遅延を再現 (EmuBR)</text>
+
+  <text x="50" y="343" class="ui" font-size="10.8" fill="#334155">通信遅延エミュレーション (ms):</text>
+  <rect x="228" y="329" width="80" height="20" class="input-box" />
+  <text x="268" y="343" class="mono" font-size="11" fill="#0F172A" text-anchor="middle">0</text>
+
+  <text x="50" y="370" class="ui" font-size="10.8" font-weight="700" fill="#1E3A8A">通信条件再現:</text>
+  <rect x="132" y="355" width="176" height="22" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+  <text x="140" y="370" class="ui" font-size="10.5" font-weight="600" fill="#1D4ED8">透過</text>
+  <polygon points="294,364 301,364 297.5,369" fill="#1D4ED8" />
+
+  <rect x="46" y="392" width="266" height="42" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1" />
+  <text x="52" y="416" class="mono" font-size="7.3" fill="#1E293B" textLength="254" lengthAdjust="spacingAndGlyphs">条件: 9600 bps, 8-N-1 | 出力[DTR:ON RTS:ON] 入力[CTS:ON DSR:ON DCD:--]</text>
+
+  <!-- ④ 【中央ペイン】結線状況指定（8ピン仮想ケーブル） -->
+  <rect x="328" y="188" width="364" height="256" class="pane-card" />
+  <path d="M 328 194 Q 328 188 334 188 L 686 188 Q 692 188 692 194 L 692 216 L 328 216 Z" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1" />
+  <circle cx="342" cy="202" r="9" class="badge-circle" />
+  <text x="342" y="202" class="badge-num">4</text>
+  <text x="358" y="206" class="ui" font-size="12.5" font-weight="700" fill="#92400E">結線状況指定（8ピン仮想ケーブル）</text>
+
+  <text x="338" y="235" class="ui" font-size="10.5" font-weight="600" fill="#475569">結線:</text>
+  <rect x="372" y="221" width="244" height="22" class="input-box" />
+  <text x="380" y="236" class="ui" font-size="11" font-weight="700" fill="#0F172A">折り返しクロス (Loopback)</text>
+  <polygon points="602,230 609,230 605.5,235" fill="#475569" />
+  <rect x="622" y="221" width="60" height="22" class="btn-box" />
+  <text x="652" y="236" class="ui" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">全解除</text>
+
+  <rect x="338" y="248" width="344" height="170" rx="5" fill="#FEFCE8" stroke="#E5E7EB" stroke-width="1.2" />
+  <rect x="404" y="254" width="34" height="158" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.7" />
+  <rect x="582" y="254" width="34" height="158" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.7" />
+
+  <!-- 配線 (Loopback Cross) -->
+  <polyline points="421,267 472,267 548,286 599,286" class="wire" />
+  <polyline points="421,286 472,286 548,267 599,267" class="wire" />
+  <polyline points="421,305 468,305 468,324 421,324" class="wire" />
+  <polyline points="599,305 552,305 552,324 599,324" class="wire" />
+  <polyline points="421,343 468,343 468,400 421,400" class="wire" />
+  <polyline points="599,343 552,343 552,400 599,400" class="wire" />
+  <line x1="421" y1="362" x2="599" y2="362" class="wire" />
+
+  <!-- A側 8 ピン -->
+  <text x="394" y="267" class="pin-lbl" text-anchor="end">TXD</text><circle cx="421" cy="267" r="5" class="pin-dot" />
+  <text x="394" y="286" class="pin-lbl" text-anchor="end">RXD</text><circle cx="421" cy="286" r="5" class="pin-dot" />
+  <text x="394" y="305" class="pin-lbl" text-anchor="end">RTS</text><circle cx="421" cy="305" r="5" class="pin-dot-on" />
+  <text x="394" y="324" class="pin-lbl" text-anchor="end">CTS</text><circle cx="421" cy="324" r="5" class="pin-dot-on" />
+  <text x="394" y="343" class="pin-lbl" text-anchor="end">DSR</text><circle cx="421" cy="343" r="5" class="pin-dot-on" />
+  <text x="394" y="362" class="pin-lbl" text-anchor="end">S G</text><circle cx="421" cy="362" r="5" class="pin-dot" />
+  <text x="394" y="381" class="pin-lbl" text-anchor="end">DCD</text><circle cx="421" cy="381" r="5" class="pin-dot" />
+  <text x="394" y="400" class="pin-lbl" text-anchor="end">DTR</text><circle cx="421" cy="400" r="5" class="pin-dot-on" />
+
+  <!-- B側 8 ピン -->
+  <circle cx="599" cy="267" r="5" class="pin-dot" /><text x="626" y="267" class="pin-lbl">TXD</text>
+  <circle cx="599" cy="286" r="5" class="pin-dot" /><text x="626" y="286" class="pin-lbl">RXD</text>
+  <circle cx="599" cy="305" r="5" class="pin-dot-on" /><text x="626" y="305" class="pin-lbl">RTS</text>
+  <circle cx="599" cy="324" r="5" class="pin-dot-on" /><text x="626" y="324" class="pin-lbl">CTS</text>
+  <circle cx="599" cy="343" r="5" class="pin-dot-on" /><text x="626" y="343" class="pin-lbl">DSR</text>
+  <circle cx="599" cy="362" r="5" class="pin-dot" /><text x="626" y="362" class="pin-lbl">S G</text>
+  <circle cx="599" cy="381" r="5" class="pin-dot" /><text x="626" y="381" class="pin-lbl">DCD</text>
+  <circle cx="599" cy="400" r="5" class="pin-dot-on" /><text x="626" y="400" class="pin-lbl">DTR</text>
+
+  <text x="510" y="434" class="ui" font-size="10" fill="#475569" text-anchor="middle">左クリック2点で個別結線 ／ 右クリックで結線解除</text>
+
+  <!-- ⑤ 【右ペイン】Bポート選択（右側コネクタ） -->
+  <rect x="700" y="188" width="282" height="256" class="pane-card" />
+  <path d="M 700 194 Q 700 188 706 188 L 976 188 Q 982 188 982 194 L 982 216 L 700 216 Z" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1" />
+  <circle cx="714" cy="202" r="9" class="badge-circle" />
+  <text x="714" y="202" class="badge-num">5</text>
+  <text x="730" y="206" class="ui" font-size="12.5" font-weight="700" fill="#166534">Bポート選択（右側コネクタ）</text>
+
+  <text x="712" y="236" class="ui" font-size="11" font-weight="600" fill="#334155">エンドポイント種別:</text>
+  <rect x="712" y="242" width="258" height="26" class="input-box" />
+  <text x="722" y="259" class="ui" font-size="11.5" font-weight="600" fill="#0F172A">仮想 COM ポート公開 (c2c)</text>
+  <polygon points="954,252 962,252 958,258" fill="#475569" />
+
+  <text x="712" y="286" class="ui" font-size="11" font-weight="600" fill="#334155">ポート名 / アドレス:</text>
+  <rect x="712" y="292" width="258" height="26" class="input-box" />
+  <text x="722" y="309" class="mono" font-size="12.5" font-weight="700" fill="#15803D">COM11</text>
+  <polygon points="954,302 962,302 958,308" fill="#475569" />
+
+  <rect x="906" y="328" width="64" height="25" rx="3" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" />
+  <text x="938" y="344" class="ui" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="middle">適用</text>
+
+  <rect x="708" y="392" width="266" height="42" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1" />
+  <text x="714" y="416" class="mono" font-size="7.3" fill="#1E293B" textLength="254" lengthAdjust="spacingAndGlyphs">条件: 9600 bps, 8-N-1 | 出力[DTR:ON RTS:ON] 入力[CTS:ON DSR:ON DCD:--]</text>
+
+  <!-- 水平スプリッタグリップ -->
+  <rect x="38" y="448" width="944" height="6" rx="2" fill="#E2E8F0" />
+  <line x1="485" y1="451" x2="535" y2="451" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+
+  <!-- ⑥ 【下半分】通信ログ（この接続専用） -->
+  <rect x="38" y="458" width="944" height="198" class="pane-card" />
+  <rect x="39" y="459" width="942" height="30" fill="#F8FAFC" />
+  <line x1="39" y1="489" x2="981" y2="489" stroke="#CBD5E1" stroke-width="1" />
+
+  <circle cx="53" cy="474" r="9" class="badge-circle" />
+  <text x="53" y="474" class="badge-num">6</text>
+  <text x="69" y="478" class="ui" font-size="12" font-weight="700" fill="#0F172A">通信ログ（この接続専用）</text>
+  <text x="275" y="478" class="mono" font-size="11" font-weight="700" fill="#0284C7">A→B: 32 B  ／  B→A: 68 B</text>
+
+  <rect x="556" y="467" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2" />
+  <text x="575" y="478" class="ui" font-size="11" fill="#334155">HEX 表示</text>
+
+  <rect x="646" y="467" width="14" height="14" rx="2" fill="#2563EB" />
+  <path d="M 649 474 L 652 477 L 658 470" stroke="#FFFFFF" stroke-width="1.6" fill="none" />
+  <text x="665" y="478" class="ui" font-size="11" fill="#334155">自動スクロール</text>
+
+  <rect x="768" y="463" width="96" height="22" class="btn-box" />
+  <text x="816" y="478" class="ui" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">モニター消去</text>
+
+  <rect x="872" y="463" width="98" height="22" class="btn-box" />
+  <text x="921" y="478" class="ui" font-size="10.5" font-weight="600" fill="#0284C7" text-anchor="middle">ログ出力</text>
+
+  <!-- 通信ログ DataGridView -->
+  <g transform="translate(46, 495)">
+    <rect x="0" y="0" width="928" height="152" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+    <rect x="0" y="0" width="110" height="25" class="grid-hdr" />
+    <rect x="110" y="0" width="165" height="25" class="grid-hdr" />
+    <rect x="275" y="0" width="75" height="25" class="grid-hdr" />
+    <rect x="350" y="0" width="578" height="25" class="grid-hdr" />
+
+    <text x="12" y="16" class="grid-hdr-txt">時刻</text>
+    <text x="122" y="16" class="grid-hdr-txt">経路</text>
+    <text x="287" y="16" class="grid-hdr-txt">バイト数</text>
+    <text x="362" y="16" class="grid-hdr-txt">データ内容</text>
+
+    <rect x="1" y="25" width="926" height="24" fill="#EFF6FF" />
+    <text x="12" y="41" class="mono" font-size="11" fill="#1E293B">14:30:10.104</text>
+    <text x="122" y="41" class="mono" font-size="11" font-weight="700" fill="#1D4ED8">COM10 -&gt; COM11</text>
+    <text x="295" y="41" class="mono" font-size="11" fill="#1E293B">6</text>
+    <text x="362" y="41" class="mono" font-size="11" fill="#0F172A">*IDN?\r\n</text>
+
+    <line x1="0" y1="49" x2="928" y2="49" stroke="#E2E8F0" stroke-width="1" />
+    <text x="12" y="65" class="mono" font-size="11" fill="#1E293B">14:30:10.118</text>
+    <text x="122" y="65" class="mono" font-size="11" font-weight="700" fill="#15803D">COM11 -&gt; COM10</text>
+    <text x="295" y="65" class="mono" font-size="11" fill="#1E293B">34</text>
+    <text x="362" y="65" class="mono" font-size="11" fill="#0F172A">MONACA,MODEL-200,SN001,V2.00\r\n</text>
+
+    <line x1="0" y1="73" x2="928" y2="73" stroke="#E2E8F0" stroke-width="1" />
+    <text x="12" y="89" class="mono" font-size="11" fill="#1E293B">14:30:11.450</text>
+    <text x="122" y="89" class="mono" font-size="11" font-weight="700" fill="#1D4ED8">COM10 -&gt; COM11</text>
+    <text x="295" y="89" class="mono" font-size="11" fill="#1E293B">26</text>
+    <text x="362" y="89" class="mono" font-size="11" fill="#0F172A">&lt;05&gt;00FFBR0A000001\r\n</text>
+
+    <line x1="0" y1="97" x2="928" y2="97" stroke="#E2E8F0" stroke-width="1" />
+    <text x="12" y="113" class="mono" font-size="11" fill="#1E293B">14:30:11.466</text>
+    <text x="122" y="113" class="mono" font-size="11" font-weight="700" fill="#15803D">COM11 -&gt; COM10</text>
+    <text x="295" y="113" class="mono" font-size="11" fill="#1E293B">10</text>
+    <text x="362" y="113" class="mono" font-size="11" fill="#0F172A">&lt;02&gt;00FF1&lt;03&gt;\r\n</text>
+  </g>
+
+  <!-- ⑦ 下部ステータスバー -->
+  <rect x="21" y="672" width="978" height="25" rx="3" fill="#EEF2F6" stroke="#CBD5E1" stroke-width="1" />
+  <circle cx="984" cy="684" r="9" class="badge-circle" />
+  <text x="984" y="684" class="badge-num">7</text>
+  <text x="34" y="688" class="ui" font-size="11" font-weight="600" fill="#334155">中継稼働中 (2/3 タブ有効) | 公開COM: COM10, COM11, COM12 | Ethernet待受: TCP:5000</text>
+</svg>
