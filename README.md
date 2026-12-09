@@ -37,7 +37,7 @@ flowchart LR
         PortA["左ペイン: A ポート選択 ／ 仮想COM / 物理COM / TCP / UDP"]
         Wiring["中央ペイン: 8ピン結線状況指定 ／ 折り返し・交差・断線・無瞬断反映"]
         PortB["右ペイン: B ポート選択 ／ 対向ポート・外部実機・折り返し"]
-        TabLog["下段: タブ専用通信ログ ／ HEX / 可視 ASCII 切替・CSV 保存"]
+        TabLog["下段: タブ専用通信ログ ／ HEX / 可視 ASCII (<XX>) 切替・ログ出力"]
     end
 
     subgraph Targets ["対向・接続先 (全 13 モード)"]
